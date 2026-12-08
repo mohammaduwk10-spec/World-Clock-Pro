@@ -1,0 +1,16 @@
+{
+  "name": "World Clock Pro",
+  "short_name": "World Clock",
+  "description": "A global analog wall clock with automatic themes and worldwide time zones.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "icons": [
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
