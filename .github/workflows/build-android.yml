@@ -17,6 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
@@ -29,6 +30,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -38,10 +41,14 @@ jobs:
           mkdir -p app/src/main/java/com/worldclock/pro
           mkdir -p app/src/main/assets/www
           mkdir -p app/src/main/res/values
+
           cp index.html app/src/main/assets/www/index.html
           cp manifest.webmanifest app/src/main/assets/www/manifest.webmanifest
           cp sw.js app/src/main/assets/www/sw.js
-          if [ -d assets ]; then cp -R assets app/src/main/assets/www/; fi
+
+          if [ -d assets ]; then
+            cp -R assets app/src/main/assets/www/
+          fi
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -135,7 +142,6 @@ jobs:
 
           import android.app.Activity;
           import android.os.Bundle;
-          import android.view.View;
           import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
