@@ -1,75 +1,71 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101820">
-<meta name="description" content="ساعة حائط عالمية بعقارب تتغير ألوانها وتصميماتها كل 30 ثانية.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<title>World Clock Pro | ساعة العالم</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e18"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg"><title>World Clock Pro</title>
 <style>
-:root{color-scheme:dark;--bg:#101820;--panel:#192631;--text:#f4f7fa;--muted:#a9bac7;--accent:#e5bd68;--line:#314553}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 10%,#263d4d,var(--bg) 65%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center}
-.app{width:min(100%,560px);padding:22px 18px 34px;display:flex;flex-direction:column;align-items:center;gap:18px}
-header{width:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:1px;font-size:18px}.live{font-size:11px;color:#8fe0ad;border:1px solid #397653;border-radius:30px;padding:5px 10px}
-.digital{text-align:center}.digital strong{font-size:clamp(30px,9vw,48px);font-variant-numeric:tabular-nums;letter-spacing:2px}.digital div{color:var(--muted);font-size:14px;margin-top:4px}
-.clock-wrap{width:min(82vw,360px);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 18px 35px #0008)}
-.clock{width:100%;height:100%;border-radius:50%;position:relative;background:radial-gradient(circle,var(--face) 0 69%,var(--rim) 70% 75%,var(--face) 76%);border:8px solid var(--rim);box-shadow:inset 0 0 0 3px #ffffff55,inset 0 0 28px #0005;transition:background .8s,border-color .8s}
-.tick{position:absolute;inset:9%;border-radius:50%;transform:rotate(var(--rot))}.tick:before{content:"";position:absolute;left:calc(50% - 1.5px);top:0;width:3px;height:10px;border-radius:3px;background:var(--ink)}
-.number{position:absolute;inset:0;color:var(--ink);font-size:clamp(17px,5vw,24px);font-weight:700}
-.number span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateY(-min(30vw,112px))}
-.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;z-index:4}
-.hour{height:25%;width:7px;background:var(--hand);margin-left:-3.5px}.minute{height:34%;width:5px;background:var(--hand);margin-left:-2.5px}.second{height:39%;width:2px;background:var(--second);margin-left:-1px}
-.pin{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--second);left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;border:3px solid var(--face)}
-.info{width:100%;background:#192631dd;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
-label{font-size:13px;color:var(--muted)}select,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px;background:#101b24;color:var(--text);width:100%}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.date{text-align:center;color:var(--muted);font-size:13px}
-button{background:var(--accent);color:#18212a;border:0;font-weight:800;cursor:pointer}.hint{color:var(--muted);font-size:12px;text-align:center}
-</style>
-</head>
-<body>
-<main class="app">
-<header><div class="brand">WORLD CLOCK PRO</div><span class="live">● مباشر</span></header>
-<section class="digital"><strong id="digital">--:--:--</strong><div id="place">القاهرة · مصر</div></section>
-<div class="clock-wrap"><div class="clock" id="clock" style="--face:#f7f2e8;--rim:#b68b43;--ink:#20252b;--hand:#20252b;--second:#c43d32">
-<div id="ticks"></div><div class="number" id="numbers"></div>
-<div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="pin"></div>
-</div></div>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 18%,#30445b,#111c2a 48%,#070b12);color:#f7f2e8;font-family:system-ui,sans-serif}
+.app{width:min(100%,590px);min-height:100vh;margin:auto;padding:20px 18px 30px;display:flex;align-items:center;flex-direction:column;gap:15px}
+header{width:100%;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:1.4px}.live{font-size:11px;color:#8ce0ad;border:1px solid #397653;border-radius:30px;padding:5px 10px}
+.digital{text-align:center}.digital strong{display:block;font-size:clamp(34px,9vw,50px);font-variant-numeric:tabular-nums;letter-spacing:2px}.digital span,.date{color:#a9b7c8;font-size:13px}
+.stage{width:min(88vw,390px);aspect-ratio:1;perspective:1100px;display:grid;place-items:center}
+.clock{--face:#e8dfc9;--rim:#b88c4e;--ink:#30251c;--hand:#30251c;--second:#bd4538;position:relative;width:88%;height:88%;border-radius:50%;transform:rotateX(14deg) rotateY(-6deg);transform-style:preserve-3d;filter:drop-shadow(0 25px 20px #000b);transition:all .9s}
+.clock:before{content:"";position:absolute;inset:-14px;border-radius:inherit;background:linear-gradient(145deg,#fff9,var(--rim) 18%,#30251b 45%,var(--rim) 72%,#fff5);transform:translateZ(-15px);box-shadow:0 18px 25px #0009}
+.face{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:radial-gradient(circle at 30% 20%,#fff9,transparent 25%),radial-gradient(circle,var(--face) 0 58%,color-mix(in srgb,var(--face),#000 16%) 78%,var(--rim));border:6px solid var(--rim);box-shadow:inset 0 0 0 2px #fff7,inset 0 0 25px #0008,inset 0 -12px 20px #0006;transform:translateZ(8px);transition:all .9s}
+.face:before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--ink),transparent 55%);border-radius:inherit;box-shadow:inset 0 0 0 3px #fff2}
+.ticks,.numbers{position:absolute;inset:0}.tick{position:absolute;left:50%;top:5%;height:7%;width:2px;background:var(--ink);transform-origin:50% 643%;opacity:.5}.tick.major{height:10%;width:4px;opacity:1;border-radius:3px}
+.number{position:absolute;transform:translate(-50%,-50%);font-size:clamp(15px,4.4vw,22px);font-weight:800;color:var(--ink);text-shadow:0 1px 1px #fff7}
+.brandmark,.submark{position:absolute;left:50%;transform:translateX(-50%);color:var(--ink);white-space:nowrap}.brandmark{top:29%;font-size:10px;font-weight:900;letter-spacing:2px}.submark{top:36%;font-size:8px;opacity:.7}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;z-index:4;box-shadow:1px 2px 3px #0009}
+.hour{height:23%;width:8px;margin-left:-4px;background:linear-gradient(90deg,#0008,var(--hand) 35%,#fff9 52%,var(--hand) 80%);clip-path:polygon(50% 0,100% 18%,72% 100%,28% 100%,0 18%)}
+.minute{height:33%;width:5px;margin-left:-2.5px;background:linear-gradient(90deg,#0008,var(--hand) 35%,#fff9 52%,var(--hand) 80%);clip-path:polygon(50% 0,100% 13%,75% 100%,25% 100%,0 13%)}
+.second{height:38%;width:2px;margin-left:-1px;background:var(--second);box-shadow:0 0 5px var(--second)}
+.pin{position:absolute;left:50%;top:50%;width:17px;height:17px;border-radius:50%;transform:translate(-50%,-50%) translateZ(12px);z-index:7;background:radial-gradient(circle at 30% 25%,#fff,var(--second) 42%,#321);border:2px solid var(--rim);box-shadow:0 3px 5px #0009}
+.glass{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#fff5,transparent 30%,transparent 72%,#fff2);z-index:6;pointer-events:none}
+.shape-octagon,.shape-hexagon{border-radius:0;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.shape-square{border-radius:16%}.shape-rounded{border-radius:28%}.shape-diamond{border-radius:8%;transform:rotateX(14deg) rotateY(-6deg) rotateZ(45deg) scale(.82)}
+.shape-gear{border-radius:0;clip-path:polygon(43% 0,57% 0,60% 7%,70% 4%,76% 12%,88% 12%,88% 24%,96% 30%,93% 40%,100% 45%,100% 57%,93% 61%,96% 72%,88% 78%,88% 89%,76% 89%,70% 97%,60% 94%,57% 100%,43% 100%,40% 94%,30% 97%,24% 89%,12% 89%,12% 78%,4% 72%,7% 61%,0 57%,0 45%,7% 40%,4% 30%,12% 24%,12% 12%,24% 12%,30% 4%,40% 7%)}
+.shape-tonneau{border-radius:35%/18%}.shape-oval{border-radius:50%/42%}
+.info{width:100%;padding:16px;background:#111d2acc;border:1px solid #ffffff20;border-radius:18px;display:grid;gap:11px;box-shadow:0 12px 30px #0003}
+label{font-size:13px;color:#a9b7c8}select,button{font:inherit;border-radius:12px;padding:12px;background:#0b1420;color:#f7f2e8;border:1px solid #405168;width:100%}button{background:linear-gradient(135deg,#f0d39a,#b98743);color:#1a1c20;font-weight:850;border:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:#9aabbd;text-align:center;line-height:1.7}
+</style></head><body><main class="app">
+<header><div class="brand">WORLD CLOCK PRO</div><span class="live">● LIVE</span></header>
+<section class="digital"><strong id="digital">--:--:--</strong><span id="place">القاهرة · مصر</span></section>
+<div class="stage"><div class="clock" id="clock"><div class="face"><div class="ticks" id="ticks"></div><div class="numbers" id="numbers"></div><div class="brandmark">WORLD CLOCK</div><div class="submark" id="styleName">3D AUTOMATIC</div><div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="pin"></div><div class="glass"></div></div></div></div>
 <div class="date" id="date">--</div>
-<section class="info">
-<label for="zone">اختر الدولة أو المدينة / المنطقة الزمنية</label>
-<select id="zone">
-<option value="Africa/Cairo">🇪🇬 القاهرة – مصر</option><option value="Africa/Casablanca">🇲🇦 الدار البيضاء – المغرب</option><option value="Africa/Tunis">🇹🇳 تونس</option><option value="Africa/Algiers">🇩🇿 الجزائر</option><option value="Africa/Tripoli">🇱🇾 طرابلس – ليبيا</option><option value="Africa/Khartoum">🇸🇩 الخرطوم – السودان</option><option value="Asia/Riyadh">🇸🇦 الرياض – السعودية</option><option value="Asia/Dubai">🇦🇪 دبي – الإمارات</option><option value="Asia/Kuwait">🇰🇼 الكويت</option><option value="Asia/Amman">🇯🇴 عمّان – الأردن</option><option value="Asia/Beirut">🇱🇧 بيروت – لبنان</option><option value="Asia/Baghdad">🇮🇶 بغداد – العراق</option><option value="Asia/Doha">🇶🇦 الدوحة – قطر</option><option value="Asia/Muscat">🇴🇲 مسقط – عُمان</option><option value="Europe/London">🇬🇧 لندن – بريطانيا</option><option value="Europe/Paris">🇫🇷 باريس – فرنسا</option><option value="Europe/Berlin">🇩🇪 برلين – ألمانيا</option><option value="Europe/Rome">🇮🇹 روما – إيطاليا</option><option value="Europe/Madrid">🇪🇸 مدريد – إسبانيا</option><option value="Europe/Istanbul">🇹🇷 إسطنبول – تركيا</option><option value="Europe/Moscow">🇷🇺 موسكو – روسيا</option><option value="America/New_York">🇺🇸 نيويورك – أمريكا</option><option value="America/Chicago">🇺🇸 شيكاغو – أمريكا</option><option value="America/Los_Angeles">🇺🇸 لوس أنجلوس – أمريكا</option><option value="America/Toronto">🇨🇦 تورونتو – كندا</option><option value="America/Sao_Paulo">🇧🇷 ساو باولو – البرازيل</option><option value="Asia/Tokyo">🇯🇵 طوكيو – اليابان</option><option value="Asia/Seoul">🇰🇷 سيول – كوريا الجنوبية</option><option value="Asia/Shanghai">🇨🇳 شنغهاي – الصين</option><option value="Asia/Kolkata">🇮🇳 نيودلهي – الهند</option><option value="Asia/Singapore">🇸🇬 سنغافورة</option><option value="Australia/Sydney">🇦🇺 سيدني – أستراليا</option><option value="Pacific/Auckland">🇳🇿 أوكلاند – نيوزيلندا</option>
-</select>
-<div class="row"><button id="fullscreen">ملء الشاشة</button><button id="local">توقيت جهازي</button></div>
-</section>
-<div class="hint">يتغير تصميم ولون الساعة تلقائياً كل 30 ثانية</div>
-</main>
-<script>
+<section class="info"><label for="zone">اختار الدولة أو المدينة</label><select id="zone">
+<option value="Africa/Cairo">🇪🇬 القاهرة – مصر</option><option value="Africa/Casablanca">🇲🇦 الدار البيضاء – المغرب</option><option value="Africa/Tunis">🇹🇳 تونس</option><option value="Africa/Algiers">🇩🇿 الجزائر</option><option value="Africa/Tripoli">🇱🇾 طرابلس – ليبيا</option><option value="Africa/Khartoum">🇸🇩 الخرطوم – السودان</option><option value="Africa/Johannesburg">🇿🇦 جوهانسبرج – جنوب أفريقيا</option><option value="Asia/Riyadh">🇸🇦 الرياض – السعودية</option><option value="Asia/Dubai">🇦🇪 دبي – الإمارات</option><option value="Asia/Kuwait">🇰🇼 الكويت</option><option value="Asia/Amman">🇯🇴 عمّان – الأردن</option><option value="Asia/Beirut">🇱🇧 بيروت – لبنان</option><option value="Asia/Baghdad">🇮🇶 بغداد – العراق</option><option value="Asia/Doha">🇶🇦 الدوحة – قطر</option><option value="Asia/Muscat">🇴🇲 مسقط – عُمان</option><option value="Europe/London">🇬🇧 لندن – بريطانيا</option><option value="Europe/Paris">🇫🇷 باريس – فرنسا</option><option value="Europe/Berlin">🇩🇪 برلين – ألمانيا</option><option value="Europe/Rome">🇮🇹 روما – إيطاليا</option><option value="Europe/Madrid">🇪🇸 مدريد – إسبانيا</option><option value="Europe/Istanbul">🇹🇷 إسطنبول – تركيا</option><option value="Europe/Moscow">🇷🇺 موسكو – روسيا</option><option value="America/New_York">🇺🇸 نيويورك – أمريكا</option><option value="America/Chicago">🇺🇸 شيكاغو – أمريكا</option><option value="America/Los_Angeles">🇺🇸 لوس أنجلوس – أمريكا</option><option value="America/Toronto">🇨🇦 تورونتو – كندا</option><option value="America/Sao_Paulo">🇧🇷 ساو باولو – البرازيل</option><option value="Asia/Tokyo">🇯🇵 طوكيو – اليابان</option><option value="Asia/Seoul">🇰🇷 سيول – كوريا الجنوبية</option><option value="Asia/Shanghai">🇨🇳 شنغهاي – الصين</option><option value="Asia/Kolkata">🇮🇳 نيودلهي – الهند</option><option value="Asia/Singapore">🇸🇬 سنغافورة</option><option value="Australia/Sydney">🇦🇺 سيدني – أستراليا</option><option value="Pacific/Auckland">🇳🇿 أوكلاند – نيوزيلندا</option>
+</select><div class="row"><button id="fullscreen">ملء الشاشة</button><button id="local">توقيت جهازي</button></div></section>
+<div class="hint">شكل الساعة الهندسي والخامات والتفاصيل المجسّمة تتغير تلقائياً كل 30 ثانية. يعمل محلياً دون اتصال.</div>
+</main><script>
 const $=id=>document.getElementById(id);
 const designs=[
-{face:"#f7f2e8",rim:"#b68b43",ink:"#20252b",hand:"#20252b",second:"#c43d32"},
-{face:"#111827",rim:"#d7b56d",ink:"#f5e7c5",hand:"#f5e7c5",second:"#ff625c"},
-{face:"#e8f4f1",rim:"#347c75",ink:"#183d3b",hand:"#183d3b",second:"#e05b45"},
-{face:"#f3e2d5",rim:"#9d5548",ink:"#542f2b",hand:"#542f2b",second:"#244f73"},
-{face:"#20202b",rim:"#7b67d8",ink:"#e9e5ff",hand:"#e9e5ff",second:"#58e0d0"},
-{face:"#f4f0dc",rim:"#536b45",ink:"#293a27",hand:"#293a27",second:"#b64c35"},
-{face:"#dce7f4",rim:"#506b91",ink:"#182d49",hand:"#182d49",second:"#b33b50"},
-{face:"#29251f",rim:"#bd8c52",ink:"#f5d9a9",hand:"#f5d9a9",second:"#e65b3c"}];
-let zone="Africa/Cairo",designIndex=0;
-function buildFace(){ $("ticks").innerHTML="";$("numbers").innerHTML="";
-for(let i=0;i<60;i++){let t=document.createElement("i");t.className="tick";t.style.setProperty("--rot",i*6+"deg");t.style.opacity=i%5===0?"1":".35";$("ticks").append(t)}
-for(let i=1;i<=12;i++){let s=document.createElement("span");s.textContent=i;s.style.transform=`translate(-50%,-50%) rotate(${i*30}deg) translateY(-${Math.min(innerWidth*.30,112)}px) rotate(-${i*30}deg)`;$("numbers").append(s)}}
+{name:"CLASSIC ROUND",shape:"circle",face:"#e8dfc9",rim:"#b88c4e",ink:"#30251c",hand:"#30251c",second:"#bd4538"},
+{name:"OCTAGON GOLD",shape:"octagon",face:"#18202c",rim:"#d7b56d",ink:"#f5e7c5",hand:"#f5e7c5",second:"#ff625c"},
+{name:"MODERN SQUARE",shape:"square",face:"#e8f4f1",rim:"#347c75",ink:"#183d3b",hand:"#183d3b",second:"#e05b45"},
+{name:"TONNEAU ROSE",shape:"tonneau",face:"#f3e2d5",rim:"#9d5548",ink:"#542f2b",hand:"#542f2b",second:"#244f73"},
+{name:"FUTURE HEX",shape:"hexagon",face:"#20202b",rim:"#7b67d8",ink:"#e9e5ff",hand:"#e9e5ff",second:"#58e0d0"},
+{name:"WOODEN LUXE",shape:"rounded",face:"#c99a65",rim:"#654126",ink:"#352114",hand:"#352114",second:"#a62e20"},
+{name:"SAPPHIRE OVAL",shape:"oval",face:"#dce7f4",rim:"#506b91",ink:"#182d49",hand:"#182d49",second:"#b33b50"},
+{name:"MECHANICAL GEAR",shape:"gear",face:"#29251f",rim:"#bd8c52",ink:"#f5d9a9",hand:"#f5d9a9",second:"#e65b3c"},
+{name:"DIAMOND BLACK",shape:"diamond",face:"#17191f",rim:"#b5bdc9",ink:"#f4f4f4",hand:"#f4f4f4",second:"#e9a23b"},
+{name:"CHROME ROUND",shape:"circle",face:"#d8dde2",rim:"#8996a3",ink:"#202a33",hand:"#202a33",second:"#b32636"},
+{name:"EMERALD OCTAGON",shape:"octagon",face:"#102d29",rim:"#c6a15c",ink:"#e9dcb7",hand:"#e9dcb7",second:"#ef725d"},
+{name:"SPORT EDITION",shape:"rounded",face:"#24252a",rim:"#d83e3e",ink:"#ffffff",hand:"#ffffff",second:"#ffcc35"}];
+let zone="Africa/Cairo",designIndex=-1;
+function buildDial(){const t=$("ticks"),n=$("numbers");t.innerHTML="";n.innerHTML="";
+for(let i=0;i<60;i++){let e=document.createElement("i");e.className="tick"+(i%5===0?" major":"");e.style.transform="translateX(-50%) rotate("+i*6+"deg)";t.append(e)}
+for(let i=1;i<=12;i++){let a=i*Math.PI/6,e=document.createElement("span");e.className="number";e.textContent=i;e.style.left=(50+Math.sin(a)*39)+"%";e.style.top=(50-Math.cos(a)*39)+"%";n.append(e)}}
 function update(){let now=new Date(),parts=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",weekday:"long",year:"numeric",month:"long",day:"numeric"}).formatToParts(now),p={};parts.forEach(x=>p[x.type]=x.value);
-let h=Number(p.hour)%12,m=Number(p.minute),s=Number(p.second);
-$("hour").style.transform=`rotate(${h*30+m*.5}deg)`;$("minute").style.transform=`rotate(${m*6+s*.1}deg)`;$("second").style.transform=`rotate(${s*6}deg)`;
-$("digital").textContent=`${p.hour}:${p.minute}:${p.second}`;$("date").textContent=`${p.weekday}، ${p.day} ${p.month} ${p.year}`}
-function changeDesign(){designIndex=(designIndex+1)%designs.length;let d=designs[designIndex];Object.entries(d).forEach(([k,v])=>$("clock").style.setProperty("--"+k,v))}
+let h=Number(p.hour)%12,m=Number(p.minute),s=Number(p.second),ms=now.getMilliseconds();
+$("hour").style.transform="rotate("+((h*30)+(m*.5)+(s/120))+"deg)";
+$("minute").style.transform="rotate("+((m*6)+(s*.1)+(ms*.0006))+"deg)";
+$("second").style.transform="rotate("+((s*6)+(ms*.006))+"deg)";
+$("digital").textContent=p.hour+":"+p.minute+":"+p.second;$("date").textContent=p.weekday+"، "+p.day+" "+p.month+" "+p.year}
+function changeDesign(){designIndex=(designIndex+1)%designs.length;let d=designs[designIndex],c=$("clock");c.className="clock"+(d.shape==="circle"?"":" shape-"+d.shape);for(let k of ["face","rim","ink","hand","second"])c.style.setProperty("--"+k,d[k]);$("styleName").textContent=d.name}
 $("zone").addEventListener("change",e=>{zone=e.target.value;$("place").textContent=e.target.selectedOptions[0].textContent;update()});
-$("local").onclick=()=>{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"Africa/Cairo";$("place").textContent="التوقيت المحلي للجهاز · "+zone;update()};
+$("local").onclick=()=>{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"Africa/Cairo";$("place").textContent="التوقيت المحلي · "+zone;update()};
 $("fullscreen").onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
-buildFace();update();setInterval(update,250);setInterval(changeDesign,30000);window.addEventListener("resize",buildFace);
+buildDial();changeDesign();update();setInterval(update,50);setInterval(changeDesign,30000);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script>
-</body></html>
+</script></body></html>
