@@ -4,62 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101820">
-<meta name="description" content="World Clock Pro - ساعة عالمية ثلاثية الأبعاد بتصميمات هندسية وعقارب دقيقة.">
+<meta name="description" content="ساعة حائط عالمية بعقارب تتغير ألوانها وتصميماتها كل 30 ثانية.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<title>World Clock Pro</title>
+<title>World Clock Pro | ساعة العالم</title>
 <style>
-:root{color-scheme:dark;--bg:#08121c;--panel:#111e2a;--muted:#aebdca;--gold:#e7bd70}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 22%,#263b4c 0,#101e2b 43%,#070e16 100%);color:#f6f8fb;font-family:system-ui,"Segoe UI",sans-serif;display:flex;justify-content:center}
-.app{width:min(100%,560px);padding:24px 18px 34px;display:flex;flex-direction:column;align-items:center;gap:19px}
-header{width:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:900;letter-spacing:1.4px;font-size:clamp(17px,4vw,22px)}
-.live{font-size:12px;color:#91e6b0;border:1px solid #397653;border-radius:30px;padding:7px 13px}
-.digital{text-align:center;display:grid;gap:4px}
-.digital strong{font-size:clamp(34px,10vw,52px);font-variant-numeric:tabular-nums;letter-spacing:2px;direction:ltr}
-.digital div{color:var(--muted);font-size:16px}
-.clock-wrap{width:min(84vw,390px);aspect-ratio:1;display:grid;place-items:center;perspective:1100px;filter:drop-shadow(0 22px 28px #0009)}
-.clock-shell{width:100%;height:100%;position:relative;display:grid;place-items:center;transform:rotateX(5deg) rotateY(-4deg);transform-style:preserve-3d;transition:border-radius .8s,transform .8s}
-.clock-shell:before{content:"";position:absolute;inset:0;border-radius:var(--shape);background:linear-gradient(145deg,#faffff9c,#ffffff08 24%,#0008 78%),var(--rim);box-shadow:inset 5px 5px 12px #ffffff8a,inset -9px -12px 18px #0009,0 14px 18px #0009;transform:translateZ(-12px) scale(.99)}
-.clock{position:relative;width:91%;height:91%;border-radius:var(--shape);background:radial-gradient(ellipse at 35% 22%,#fff 0,var(--face) 53%,var(--faceShade) 100%);border:5px solid #ffffff77;box-shadow:inset 0 0 0 3px #ffffffa6,inset 0 -12px 24px #0003,inset 0 8px 12px #fff9,0 5px 8px #0007;overflow:hidden;transform:translateZ(18px);transition:border-radius .8s,background .8s}
-.clock:after{content:"";position:absolute;inset:0;background:linear-gradient(122deg,#ffffff70 0%,transparent 24%,transparent 67%,#ffffff22 100%);pointer-events:none;border-radius:inherit}
-.brand-face{position:absolute;top:34%;left:50%;transform:translateX(-50%);font-size:clamp(10px,2.7vw,13px);font-weight:900;letter-spacing:2px;color:var(--ink);white-space:nowrap;z-index:2}
-.model{position:absolute;top:40%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink);opacity:.6;white-space:nowrap;z-index:2}
-.tick{position:absolute;inset:8%;border-radius:50%;transform:rotate(var(--rot));z-index:1}
-.tick:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:9px;border-radius:3px;background:var(--ink);opacity:.58}
-.tick.major:before{width:5px;height:19px;opacity:1;box-shadow:0 1px 1px #fff8}
-.tick.cardinal:before{width:7px;height:27px;background:var(--ink);opacity:1;box-shadow:0 2px 2px #fff9}
-.number{position:absolute;inset:0;z-index:3;color:var(--ink);font-weight:800;font-size:clamp(17px,4.9vw,25px);pointer-events:none}
-.number span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--counter)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--counter)));line-height:1;text-shadow:0 1px 1px #fff9}
-.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:100px;z-index:5;box-shadow:1px 2px 3px #0006}
-.hour{height:24%;width:8px;margin-left:-4px;background:linear-gradient(90deg,#4b5960,#101c23 45%,#64747a);border:1px solid #26353b}
-.minute{height:34%;width:5px;margin-left:-2.5px;background:linear-gradient(90deg,#66757c,#17262e 50%,#7d8b8e)}
-.second{height:38%;width:3px;margin-left:-1.5px;background:#df493e;box-shadow:0 0 5px #e44b42a8}
-.pin{position:absolute;left:50%;top:50%;width:19px;height:19px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8,#df584b 35%,#8c1e1a 80%);border:2px solid #e6e9e7;z-index:7;box-shadow:0 2px 5px #0009}
-.date{color:var(--muted);font-size:14px;text-align:center}
-.info{width:100%;background:#111e2add;border:1px solid #354554;border-radius:22px;padding:18px;display:grid;gap:13px;box-shadow:0 12px 30px #0003}
-label{font-size:14px;color:#c4d0d9}
-select,button{font:inherit;border-radius:14px;border:1px solid #405365;padding:14px;background:#0b1621;color:#fff;width:100%}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{background:linear-gradient(135deg,#f1d18c,#c99443);color:#18212a;border:0;font-weight:800;cursor:pointer}
-.hint{color:#aebdca;font-size:12px;text-align:center;line-height:1.7}
-@media(max-width:380px){.app{padding-inline:13px}.clock-wrap{width:88vw}.info{padding:14px}}
+:root{color-scheme:dark;--bg:#101820;--panel:#192631;--text:#f4f7fa;--muted:#a9bac7;--accent:#e5bd68;--line:#314553}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 10%,#263d4d,var(--bg) 65%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center}
+.app{width:min(100%,560px);padding:22px 18px 34px;display:flex;flex-direction:column;align-items:center;gap:18px}
+header{width:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:1px;font-size:18px}.live{font-size:11px;color:#8fe0ad;border:1px solid #397653;border-radius:30px;padding:5px 10px}
+.digital{text-align:center}.digital strong{font-size:clamp(30px,9vw,48px);font-variant-numeric:tabular-nums;letter-spacing:2px}.digital div{color:var(--muted);font-size:14px;margin-top:4px}
+.clock-wrap{width:min(82vw,360px);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 18px 35px #0008)}
+.clock{width:100%;height:100%;border-radius:50%;position:relative;background:radial-gradient(circle,var(--face) 0 69%,var(--rim) 70% 75%,var(--face) 76%);border:8px solid var(--rim);box-shadow:inset 0 0 0 3px #ffffff55,inset 0 0 28px #0005;transition:background .8s,border-color .8s}
+.tick{position:absolute;inset:9%;border-radius:50%;transform:rotate(var(--rot))}.tick:before{content:"";position:absolute;left:calc(50% - 1.5px);top:0;width:3px;height:10px;border-radius:3px;background:var(--ink)}
+.number{position:absolute;inset:0;color:var(--ink);font-size:clamp(17px,5vw,24px);font-weight:700}
+.number span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateY(-min(30vw,112px))}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;z-index:4}
+.hour{height:25%;width:7px;background:var(--hand);margin-left:-3.5px}.minute{height:34%;width:5px;background:var(--hand);margin-left:-2.5px}.second{height:39%;width:2px;background:var(--second);margin-left:-1px}
+.pin{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--second);left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;border:3px solid var(--face)}
+.info{width:100%;background:#192631dd;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+label{font-size:13px;color:var(--muted)}select,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px;background:#101b24;color:var(--text);width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.date{text-align:center;color:var(--muted);font-size:13px}
+button{background:var(--accent);color:#18212a;border:0;font-weight:800;cursor:pointer}.hint{color:var(--muted);font-size:12px;text-align:center}
 </style>
 </head>
 <body>
 <main class="app">
-<header><span class="live">● LIVE</span><div class="brand">WORLD CLOCK PRO</div></header>
+<header><div class="brand">WORLD CLOCK PRO</div><span class="live">● مباشر</span></header>
 <section class="digital"><strong id="digital">--:--:--</strong><div id="place">القاهرة · مصر</div></section>
-<div class="clock-wrap">
- <div class="clock-shell" id="shell" style="--shape:27%;--rim:linear-gradient(145deg,#c9d7d1,#367d72 45%,#172c32);">
-  <div class="clock" id="clock" style="--shape:24%;--face:#eff8f4;--faceShade:#c9d8d2;--ink:#173b37">
-   <div class="brand-face">WORLD CLOCK</div><div class="model" id="model">CLASSIC 3D</div>
-   <div id="ticks"></div><div class="number" id="numbers"></div>
-   <div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="pin"></div>
-  </div>
- </div>
-</div>
+<div class="clock-wrap"><div class="clock" id="clock" style="--face:#f7f2e8;--rim:#b68b43;--ink:#20252b;--hand:#20252b;--second:#c43d32">
+<div id="ticks"></div><div class="number" id="numbers"></div>
+<div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="pin"></div>
+</div></div>
 <div class="date" id="date">--</div>
 <section class="info">
 <label for="zone">اختر الدولة أو المدينة / المنطقة الزمنية</label>
@@ -68,52 +44,32 @@ button{background:linear-gradient(135deg,#f1d18c,#c99443);color:#18212a;border:0
 </select>
 <div class="row"><button id="fullscreen">ملء الشاشة</button><button id="local">توقيت جهازي</button></div>
 </section>
-<div class="hint">عقرب الثواني يتحرك كل ثانية · العلامات الرئيسية عند 12 و3 و6 و9 · يتغير شكل الساعة الهندسي وخامتها كل 30 ثانية</div>
+<div class="hint">يتغير تصميم ولون الساعة تلقائياً كل 30 ثانية</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let zone="Africa/Cairo",shapeIndex=0,lastSecond=-1;
-const shapes=[
-{shell:"27%",face:"24%",label:"ROUND",rim:"linear-gradient(145deg,#dce7e1,#347e73 48%,#183238)",faceColor:"#eff8f4",shade:"#cbded6",ink:"#173b37",name:"ROUND 3D"},
-{shell:"15%",face:"12%",label:"SQUARE",rim:"linear-gradient(145deg,#d7e2f2,#486b98 50%,#172b48)",faceColor:"#edf3fb",shade:"#c8d5e8",ink:"#1b3452",name:"SQUARE 3D"},
-{shell:"22%",face:"19%",label:"OCTAGON",rim:"linear-gradient(145deg,#f1d9ad,#9c6831 55%,#4c2f19)",faceColor:"#fff3dc",shade:"#e0c69c",ink:"#53391f",name:"OCTAGON 3D",clip:"polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)"},
-{shell:"34%",face:"31%",label:"OVAL",rim:"linear-gradient(145deg,#d9e5ed,#5b7e98 50%,#1b3346)",faceColor:"#edf5f8",shade:"#c6d8e2",ink:"#233d50"},
-{shell:"12%",face:"9%",label:"HEXAGON",rim:"linear-gradient(145deg,#d8d4f3,#7162a9 55%,#2b244b)",faceColor:"#f1efff",shade:"#d0c9ed",ink:"#332c5b",clip:"polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)"},
-{shell:"20%",face:"17%",label:"TONNEAU",rim:"linear-gradient(145deg,#e6d4bd,#9b6745 55%,#4a3026)",faceColor:"#fbf0e3",shade:"#dfc7b1",ink:"#553b2b",clip:"polygon(12% 0,88% 0,100% 12%,100% 88%,88% 100%,12% 100%,0 88%,0 12%)"},
-{shell:"50%",face:"47%",label:"OVAL",rim:"linear-gradient(145deg,#e2e8f0,#657d9b 55%,#25384c)",faceColor:"#f3f6fb",shade:"#d0d9e8",ink:"#283c57"},
-{shell:"18%",face:"15%",label:"DIAMOND",rim:"linear-gradient(145deg,#f4d6dd,#a24e67 55%,#4d1e31)",faceColor:"#fff0f3",shade:"#e8c6d0",ink:"#5b293d",clip:"polygon(50% 0,100% 50%,50% 100%,0 50%)"}
-];
-function buildDial(){
- const ticks=$("ticks"),numbers=$("numbers");ticks.innerHTML="";numbers.innerHTML="";
- for(let i=0;i<60;i++){const t=document.createElement("i");t.className="tick"+(i%15===0?" cardinal":i%5===0?" major":"");t.style.setProperty("--rot",`${i*6}deg`);ticks.append(t)}
- for(let i=1;i<=12;i++){const n=document.createElement("span"),angle=i*30;n.textContent=i;n.style.setProperty("--counter",`${angle}deg`);n.style.setProperty("--radius","min(32vw, 124px)");n.style.transform=`translate(-50%,-50%) rotate(${angle}deg) translateY(calc(-1 * min(32vw, 124px))) rotate(-${angle}deg)`;numbers.append(n)}
-}
-function paintShape(){
- const d=shapes[shapeIndex];const shell=$("shell"),clock=$("clock");
- shell.style.setProperty("--shape",d.shell);clock.style.setProperty("--shape",d.face);
- shell.style.setProperty("--rim",d.rim);clock.style.setProperty("--face",d.faceColor);clock.style.setProperty("--faceShade",d.shade);clock.style.setProperty("--ink",d.ink);
- shell.style.clipPath=d.clip||"none";clock.style.clipPath=d.clip||"none";$("model").textContent=d.name||d.label+" 3D";
- shapeIndex=(shapeIndex+1)%shapes.length;
-}
-function update(){
- const now=new Date(),parts=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",weekday:"long",year:"numeric",month:"long",day:"numeric"}).formatToParts(now),p={};parts.forEach(x=>p[x.type]=x.value);
- const h=Number(p.hour)%12,m=Number(p.minute),s=Number(p.second);
- $("hour").style.transform=`rotate(${h*30+m*.5+s/120}deg)`;
- $("minute").style.transform=`rotate(${m*6+s*.1}deg)`;
- $("second").style.transform=`rotate(${s*6}deg)`;
- $("digital").textContent=`${p.hour}:${p.minute}:${p.second}`;
- $("date").textContent=`${p.weekday}، ${p.day} ${p.month} ${p.year}`;
- $("place").textContent=$("zone").selectedOptions[0].textContent.replace(/^.*?\s/,"");
-}
-function tick(){
- const now=new Date(),sec=now.getSeconds();
- if(sec!==lastSecond){lastSecond=sec;update()}
-}
-$("zone").addEventListener("change",()=>{update();});
-$("local").onclick=()=>{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"Africa/Cairo";const opt=[...$("zone").options].find(o=>o.value===zone);$("place").textContent=opt?opt.textContent:`التوقيت المحلي · ${zone}`;update()};
+const designs=[
+{face:"#f7f2e8",rim:"#b68b43",ink:"#20252b",hand:"#20252b",second:"#c43d32"},
+{face:"#111827",rim:"#d7b56d",ink:"#f5e7c5",hand:"#f5e7c5",second:"#ff625c"},
+{face:"#e8f4f1",rim:"#347c75",ink:"#183d3b",hand:"#183d3b",second:"#e05b45"},
+{face:"#f3e2d5",rim:"#9d5548",ink:"#542f2b",hand:"#542f2b",second:"#244f73"},
+{face:"#20202b",rim:"#7b67d8",ink:"#e9e5ff",hand:"#e9e5ff",second:"#58e0d0"},
+{face:"#f4f0dc",rim:"#536b45",ink:"#293a27",hand:"#293a27",second:"#b64c35"},
+{face:"#dce7f4",rim:"#506b91",ink:"#182d49",hand:"#182d49",second:"#b33b50"},
+{face:"#29251f",rim:"#bd8c52",ink:"#f5d9a9",hand:"#f5d9a9",second:"#e65b3c"}];
+let zone="Africa/Cairo",designIndex=0;
+function buildFace(){ $("ticks").innerHTML="";$("numbers").innerHTML="";
+for(let i=0;i<60;i++){let t=document.createElement("i");t.className="tick";t.style.setProperty("--rot",i*6+"deg");t.style.opacity=i%5===0?"1":".35";$("ticks").append(t)}
+for(let i=1;i<=12;i++){let s=document.createElement("span");s.textContent=i;s.style.transform=`translate(-50%,-50%) rotate(${i*30}deg) translateY(-${Math.min(innerWidth*.30,112)}px) rotate(-${i*30}deg)`;$("numbers").append(s)}}
+function update(){let now=new Date(),parts=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",weekday:"long",year:"numeric",month:"long",day:"numeric"}).formatToParts(now),p={};parts.forEach(x=>p[x.type]=x.value);
+let h=Number(p.hour)%12,m=Number(p.minute),s=Number(p.second);
+$("hour").style.transform=`rotate(${h*30+m*.5}deg)`;$("minute").style.transform=`rotate(${m*6+s*.1}deg)`;$("second").style.transform=`rotate(${s*6}deg)`;
+$("digital").textContent=`${p.hour}:${p.minute}:${p.second}`;$("date").textContent=`${p.weekday}، ${p.day} ${p.month} ${p.year}`}
+function changeDesign(){designIndex=(designIndex+1)%designs.length;let d=designs[designIndex];Object.entries(d).forEach(([k,v])=>$("clock").style.setProperty("--"+k,v))}
+$("zone").addEventListener("change",e=>{zone=e.target.value;$("place").textContent=e.target.selectedOptions[0].textContent;update()});
+$("local").onclick=()=>{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"Africa/Cairo";$("place").textContent="التوقيت المحلي للجهاز · "+zone;update()};
 $("fullscreen").onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
-buildDial();update();setInterval(tick,100);setInterval(paintShape,30000);
-window.addEventListener("resize",buildDial);
+buildFace();update();setInterval(update,250);setInterval(changeDesign,30000);window.addEventListener("resize",buildFace);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body></html>
