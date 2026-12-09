@@ -2,7 +2,6 @@
 name: Extract World Clock Pro
 
 on:
-  push:
   workflow_dispatch:
 
 permissions:
